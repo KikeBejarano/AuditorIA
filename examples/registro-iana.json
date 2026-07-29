@@ -1,0 +1,52 @@
+{
+  "url": "https://www.iana.org/",
+  "final_url": "https://www.iana.org/",
+  "unreachable": false,
+  "incomplete": false,
+  "overall_score": 68,
+  "scores": {
+    "seo": 70,
+    "performance": 85,
+    "ux": 60,
+    "trust": 55
+  },
+  "findings": [
+    {
+      "category": "trust",
+      "severity": "high",
+      "issue": "No es un sitio de negocio local orientado a conversión de clientes, por lo que faltan por completo los elementos de confianza y contacto que se esperan en una PYME (WhatsApp, dirección, horarios, métodos de pago).",
+      "evidence": "El contenido descargado solo lista secciones institucionales (Domain Names, Number Resources, Protocol Assignments, About Us, News, Contact Us) sin número de teléfono, WhatsApp, dirección física ni métodos de pago."
+    },
+    {
+      "category": "ux",
+      "severity": "medium",
+      "issue": "No hay ningún canal de contacto directo o inmediato visible en la página principal, solo un enlace genérico 'Contact Us'.",
+      "evidence": "El texto extraído incluye 'Contact Us' como único punto de contacto listado, sin teléfono, correo ni chat visible en el contenido descargado."
+    },
+    {
+      "category": "performance",
+      "severity": "low",
+      "issue": "No se puede confirmar el peso total de la página (imágenes, CSS, JS) más allá del HTML base.",
+      "evidence": "Solo se obtuvo el peso del HTML: html_bytes: 6253, sin datos de recursos adicionales cargados."
+    },
+    {
+      "category": "seo",
+      "severity": "low",
+      "issue": "No se puede verificar meta-description ni etiquetas Open Graph, solo el título.",
+      "evidence": "La herramienta devolvió únicamente 'titulo: Internet Assigned Numbers Authority', sin acceso al resto del <head>."
+    }
+  ],
+  "quick_wins": [
+    {
+      "action": "Agregar un canal de contacto directo y visible en la portada (teléfono o correo destacado) en lugar de solo un enlace a 'Contact Us'",
+      "impact": "medium",
+      "effort": "low"
+    },
+    {
+      "action": "Confirmar y documentar el peso real de recursos (imágenes, CSS, JS) para asegurar tiempos de carga consistentes en conexiones lentas",
+      "impact": "low",
+      "effort": "low"
+    }
+  ],
+  "pitch": "Este sitio no corresponde a un negocio local (panadería, clínica, taller, etc.) sino a un organismo técnico internacional (IANA), por lo que los criterios comerciales típicos —botón de WhatsApp, métodos de pago, dirección física— no aplican a su naturaleza institucional. Técnicamente el sitio carga rápido (380 ms) y es liviano (6.2 KB de HTML), pero si buscas evaluar un negocio real con fines comerciales, comparte esa URL para un análisis enfocado en conversión de clientes."
+}

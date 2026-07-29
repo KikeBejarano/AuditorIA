@@ -1,0 +1,23 @@
+{
+  "url": "https://sitio-inexistente-xyz-auditoria-12345.com/",
+  "final_url": null,
+  "unreachable": true,
+  "incomplete": false,
+  "overall_score": 0,
+  "scores": {
+    "seo": 0,
+    "performance": 0,
+    "ux": 0,
+    "trust": 0
+  },
+  "findings": [
+    {
+      "category": "trust",
+      "severity": "high",
+      "issue": "El sitio no está accesible",
+      "evidence": "el sitio no respondió a ninguna descarga"
+    }
+  ],
+  "quick_wins": [],
+  "pitch": "El sitio de este negocio no está accesible: el sitio no respondió a ninguna descarga. Cualquier cliente que busque la empresa en Google o reciba el enlace por WhatsApp se encuentra con un error. Verificar el dominio es la prioridad antes que cualquier otra mejora."
+}

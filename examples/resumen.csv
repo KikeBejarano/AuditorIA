@@ -1,0 +1,6 @@
+negocio,ciudad,categoria,url,estado,score_global,seo,performance,ux,trust,hallazgos,quick_wins,nota
+"Panaderia Ejemplo, C.A.",Maracaibo,Panaderia,https://example.com/,YA_AUDITADO,5,10,30,0,0,4,3,Reutilizado de una corrida anterior
+Taller Sin Pagina,Valencia,Mecanica,,SIN_WEB,,,,,,,,El negocio no tiene sitio web registrado
+Odontologia Fantasma,Caracas,Odontologia,https://sitio-inexistente-xyz-auditoria-12345.com/,YA_AUDITADO,0,0,0,0,0,1,0,Reutilizado de una corrida anterior
+Registro IANA,Internet,Referencia,https://www.iana.org/,YA_AUDITADO,68,70,85,60,55,4,2,Reutilizado de una corrida anterior
+Ferreteria Centro,Maracay,Ferreteria,,SIN_WEB,,,,,,,,El negocio no tiene sitio web registrado

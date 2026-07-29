@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    // Modo estricto exigido por el proyecto: prohibido `any` implícito.
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+
+    // Target y módulos modernos para Node 20+ con ESM.
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+
+    // Interop y calidad de vida.
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+
+    // Solo chequeamos tipos; en dev ejecutamos con tsx (sin emitir JS).
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}

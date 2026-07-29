@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Secretos: la API key jamás se commitea
+.env
+
+# Salidas generadas por la CLI (directorio de trabajo)
+output/
+
+# Datasets de leads reales: no se publican.
+# Anclados a la raíz para no ignorar los ejemplos de examples/.
+/leads-apify.*
+/leads-demo.csv
+/resumen.csv
+
+# Build / logs
+dist/
+*.log
+
+# Permisos locales de Claude Code (específicos de esta máquina)
+.claude/settings.local.json

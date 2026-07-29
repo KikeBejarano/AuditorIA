@@ -1,0 +1,57 @@
+{
+  "url": "https://example.com/",
+  "final_url": "https://example.com/",
+  "unreachable": false,
+  "incomplete": false,
+  "overall_score": 5,
+  "scores": {
+    "seo": 10,
+    "performance": 30,
+    "ux": 0,
+    "trust": 0
+  },
+  "findings": [
+    {
+      "category": "trust",
+      "severity": "high",
+      "issue": "El sitio no pertenece a un negocio real, es una página de ejemplo genérica",
+      "evidence": "El contenido descargado es: 'This domain is for use in documentation examples without needing permission. Avoid use in operations.' con título 'Example Domain'"
+    },
+    {
+      "category": "ux",
+      "severity": "high",
+      "issue": "No existe ningún canal de contacto para el cliente",
+      "evidence": "El HTML de 559 bytes no contiene teléfono, WhatsApp, formulario ni dirección"
+    },
+    {
+      "category": "seo",
+      "severity": "high",
+      "issue": "No hay contenido indexable relacionado con ningún negocio o servicio",
+      "evidence": "Título de la página es 'Example Domain' y el único texto visible es la descripción genérica de IANA"
+    },
+    {
+      "category": "trust",
+      "severity": "high",
+      "issue": "Ausencia total de datos de confianza (dirección, horario, métodos de pago)",
+      "evidence": "El contenido completo descargado no incluye dirección, horario ni métodos de pago"
+    }
+  ],
+  "quick_wins": [
+    {
+      "action": "Reemplazar este dominio de ejemplo por el sitio real del negocio con nombre, dirección y teléfono",
+      "impact": "high",
+      "effort": "medium"
+    },
+    {
+      "action": "Agregar un botón de WhatsApp visible en la página principal una vez publicado el sitio real",
+      "impact": "high",
+      "effort": "low"
+    },
+    {
+      "action": "Declarar métodos de pago aceptados (pago móvil, Zelle, efectivo) en la página principal",
+      "impact": "medium",
+      "effort": "low"
+    }
+  ],
+  "pitch": "Revisé el enlace que me enviaste y actualmente apunta a una página de ejemplo estándar (example.com), sin ningún contenido de tu negocio: no aparece teléfono, WhatsApp, dirección ni horario. Esto significa que hoy por hoy un cliente que busque tu negocio en internet no encuentra nada real ni una forma de contactarte. Puedo ayudarte a construir un sitio simple, rápido y con botón de WhatsApp visible para que no pierdas ni un cliente más por esto."
+}
