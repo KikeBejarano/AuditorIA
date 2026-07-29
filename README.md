@@ -37,14 +37,19 @@ npm run dev -- check
 
 ## Comandos
 
+Todos los comandos de esta tabla son ejecutables tal cual: cópialos y pégalos.
+
 | Comando | Qué hace |
 |---|---|
 | `npm run dev -- check` | Verifica que `.env` esté bien configurado |
-| `npm run dev -- test [pregunta]` | Un request suelto a la API, sin herramientas |
-| `npm run dev -- compare [tarea]` | Compara costo y latencia entre Haiku 4.5 y Sonnet 5 |
-| `npm run dev -- fetch <url>` | Ejecuta la herramienta `fetch_website` aislada |
-| `npm run dev -- audit <url>` | Audita un sitio y entrega el informe JSON |
-| `npm run dev -- batch <archivo>` | Audita un dataset completo de leads |
+| `npm run dev -- test` | Un request suelto a la API, sin herramientas |
+| `npm run dev -- compare` | Compara costo y latencia entre Haiku 4.5 y Sonnet 5 |
+| `npm run dev -- fetch https://www.iana.org` | Ejecuta la herramienta `fetch_website` aislada |
+| `npm run dev -- audit https://www.iana.org` | Audita un sitio y entrega el informe JSON |
+| `npm run dev -- batch examples/leads-demo.csv` | Audita un dataset completo de leads |
+
+`test` y `compare` funcionan sin argumento. `fetch`, `audit` y `batch` necesitan
+una URL o un archivo reales: sustituye el ejemplo por el tuyo.
 
 ### Auditar un sitio
 
@@ -106,7 +111,11 @@ Salidas: un JSON por negocio en `output/<negocio>.json` y un `output/resumen.csv
 }
 ```
 
-Las claves van en inglés por convención; el contenido, en español, que es lo que lee el dueño del negocio.
+Las claves van en inglés y el contenido en español. La misma regla se aplica en
+todo el proyecto: **la capa de esquema es inglesa** (claves JSON, cabeceras del
+CSV, nombres de variables y funciones) y **la capa de contenido es española**
+(hallazgos, pitch, mensajes de la terminal, comentarios del código). El único
+valor español dentro del esquema es `SIN_WEB`, porque el pipeline lo espera así.
 
 ## Arquitectura
 

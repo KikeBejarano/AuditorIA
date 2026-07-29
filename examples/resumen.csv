@@ -1,4 +1,4 @@
-negocio,ciudad,categoria,url,estado,score_global,seo,performance,ux,trust,hallazgos,quick_wins,nota
+business_name,city,category,url,status,overall_score,seo,performance,ux,trust,findings,quick_wins,note
 "Panaderia Ejemplo, C.A.",Maracaibo,Panaderia,https://example.com/,YA_AUDITADO,5,10,30,0,0,4,3,Reutilizado de una corrida anterior
 Taller Sin Pagina,Valencia,Mecanica,,SIN_WEB,,,,,,,,El negocio no tiene sitio web registrado
 Odontologia Fantasma,Caracas,Odontologia,https://sitio-inexistente-xyz-auditoria-12345.com/,YA_AUDITADO,0,0,0,0,0,1,0,Reutilizado de una corrida anterior

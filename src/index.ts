@@ -10,13 +10,21 @@ function printUsage(): void {
   console.log("AuditorIA — CLI de auditoría web con Claude\n");
   // Todavía no hay binario `auditoria`: el paquete no declara `bin` ni emite
   // JS. Mostramos la invocación que realmente funciona hoy.
-  console.log("Uso:");
-  console.log("  npm run dev -- check            Verifica el setup (.env cargado)");
-  console.log("  npm run dev -- test [pregunta]  Primer request a la API (Paso 02)");
-  console.log("  npm run dev -- compare [audit]  Compara costo y latencia entre modelos (Paso 03)");
-  console.log("  npm run dev -- fetch <url>      Prueba la tool fetch_website aislada (Paso 04)");
-  console.log("  npm run dev -- audit <url>      Audita un sitio con el agent loop (Paso 05)");
-  console.log("  npm run dev -- batch <archivo>  Audita un dataset de leads de Apify (Paso 08)");
+  // Ejemplos ejecutables en vez de marcadores: al copiar `<url>` o `[texto]`,
+  // el shell los interpreta como redirección y patrón de archivos, y falla.
+  console.log("Comandos (copia y pega tal cual):\n");
+  console.log("  npm run dev -- check");
+  console.log("      Verifica que .env esté bien configurado\n");
+  console.log("  npm run dev -- test");
+  console.log("      Un request suelto a la API, sin herramientas\n");
+  console.log("  npm run dev -- compare");
+  console.log("      Compara costo y latencia entre Haiku 4.5 y Sonnet 5\n");
+  console.log("  npm run dev -- fetch https://www.iana.org");
+  console.log("      Descarga y limpia una página, sin llamar al modelo\n");
+  console.log("  npm run dev -- audit https://www.iana.org");
+  console.log("      Audita un sitio y entrega el informe JSON\n");
+  console.log("  npm run dev -- batch examples/leads-demo.csv");
+  console.log("      Audita un dataset completo de leads");
 }
 
 /**

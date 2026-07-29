@@ -52,20 +52,22 @@ function csvField(value: string | number | null): string {
 }
 
 function toCsv(rows: SummaryRow[]): string {
+  // Cabeceras en inglés, igual que las claves del JSON: la capa de esquema es
+  // inglesa y el contenido español, la misma regla en los dos formatos.
   const header = [
-    "negocio",
-    "ciudad",
-    "categoria",
+    "business_name",
+    "city",
+    "category",
     "url",
-    "estado",
-    "score_global",
+    "status",
+    "overall_score",
     "seo",
     "performance",
     "ux",
     "trust",
-    "hallazgos",
+    "findings",
     "quick_wins",
-    "nota",
+    "note",
   ];
 
   const lines = rows.map((row) =>
@@ -150,9 +152,9 @@ export async function runBatch(datasetPath?: string): Promise<void> {
   const outputDir = path.resolve("output");
   await mkdir(outputDir, { recursive: true });
 
-  const conWeb = leads.filter((lead) => lead.websiteUrl !== null).length;
+  const withWebsite = leads.filter((lead) => lead.websiteUrl !== null).length;
   console.log(
-    `📋 ${leads.length} leads · ${conWeb} con web · ${leads.length - conWeb} sin web\n`,
+    `📋 ${leads.length} leads · ${withWebsite} con web · ${leads.length - withWebsite} sin web\n`,
   );
 
   const rows: SummaryRow[] = [];
@@ -160,11 +162,11 @@ export async function runBatch(datasetPath?: string): Promise<void> {
   const startedAt = performance.now();
 
   for (const [index, lead] of leads.entries()) {
-    const prefijo = `[${index + 1}/${leads.length}] ${lead.businessName}`;
+    const prefix = `[${index + 1}/${leads.length}] ${lead.businessName}`;
 
     // Sin web no hay nada que auditar, pero es el lead más valioso del lote.
     if (lead.websiteUrl === null) {
-      console.log(`${prefijo} — ${bold("SIN_WEB")} ${dim("(no hay sitio que auditar)")}`);
+      console.log(`${prefix} — ${bold("SIN_WEB")} ${dim("(no hay sitio que auditar)")}`);
       rows.push({
         businessName: lead.businessName,
         city: lead.city ?? "",
@@ -188,16 +190,16 @@ export async function runBatch(datasetPath?: string): Promise<void> {
     // Reanudable: un lote de 200 que se corta a mitad no se repaga entero.
     if (await fileExists(reportPath)) {
       try {
-        const previo = auditReportSchema.parse(JSON.parse(await readFile(reportPath, "utf8")));
-        console.log(`${prefijo} — ${dim("ya auditado")}, score ${previo.overall_score}`);
-        rows.push(rowFromReport(lead, previo, "YA_AUDITADO", "Reutilizado de una corrida anterior"));
+        const previous = auditReportSchema.parse(JSON.parse(await readFile(reportPath, "utf8")));
+        console.log(`${prefix} — ${dim("ya auditado")}, score ${previous.overall_score}`);
+        rows.push(rowFromReport(lead, previous, "YA_AUDITADO", "Reutilizado de una corrida anterior"));
         continue;
       } catch {
         // Informe corrupto o de un esquema viejo: se vuelve a auditar.
       }
     }
 
-    process.stdout.write(`${prefijo} … `);
+    process.stdout.write(`${prefix} … `);
     const leadStart = performance.now();
 
     try {
@@ -217,14 +219,14 @@ export async function runBatch(datasetPath?: string): Promise<void> {
       const { report } = result;
       await writeFile(reportPath, JSON.stringify(report, null, 2), "utf8");
 
-      const segundos = ((performance.now() - leadStart) / 1000).toFixed(1);
+      const seconds = ((performance.now() - leadStart) / 1000).toFixed(1);
 
       if (report.unreachable) {
-        console.log(`${bold("INACCESIBLE")} ${dim(`(${segundos}s)`)}`);
+        console.log(`${bold("INACCESIBLE")} ${dim(`(${seconds}s)`)}`);
         rows.push(rowFromReport(lead, report, "INACCESIBLE", "El sitio no respondió"));
       } else {
         console.log(
-          `score global ${bold(String(report.overall_score))} ${dim(`· ${report.findings.length} hallazgos · ${toolCalls} descargas · ${segundos}s`)}`,
+          `score global ${bold(String(report.overall_score))} ${dim(`· ${report.findings.length} hallazgos · ${toolCalls} descargas · ${seconds}s`)}`,
         );
         rows.push(
           rowFromReport(lead, report, "AUDITADO", report.incomplete ? "Auditoría parcial" : ""),
@@ -232,8 +234,8 @@ export async function runBatch(datasetPath?: string): Promise<void> {
       }
     } catch (error) {
       // Un lead que revienta no aborta el lote.
-      const mensaje = describeError(error);
-      console.log(`${bold("ERROR")} ${dim(mensaje)}`);
+      const message = describeError(error);
+      console.log(`${bold("ERROR")} ${dim(message)}`);
       rows.push({
         businessName: lead.businessName,
         city: lead.city ?? "",
@@ -247,7 +249,7 @@ export async function runBatch(datasetPath?: string): Promise<void> {
         trust: null,
         findings: null,
         quickWins: null,
-        note: mensaje,
+        note: message,
       });
     }
   }
@@ -257,12 +259,12 @@ export async function runBatch(datasetPath?: string): Promise<void> {
 
   const totalMin = ((performance.now() - startedAt) / 1000 / 60).toFixed(1);
   const cost = estimateCost(MODEL, usage);
-  const auditados = rows.filter((r) => r.status === "AUDITADO");
-  const debiles = auditados.filter((r) => (r.overallScore ?? 100) < 50);
+  const audited = rows.filter((r) => r.status === "AUDITADO");
+  const weak = audited.filter((r) => (r.overallScore ?? 100) < 50);
 
   console.log("\n" + "─".repeat(70));
   console.log(
-    `✅ ${auditados.length} auditados · ${rows.filter((r) => r.status === "SIN_WEB").length} sin web · ` +
+    `✅ ${audited.length} audited · ${rows.filter((r) => r.status === "SIN_WEB").length} sin web · ` +
       `${rows.filter((r) => r.status === "INACCESIBLE").length} inaccesibles · ` +
       `${rows.filter((r) => r.status === "ERROR").length} con error`,
   );
@@ -272,9 +274,9 @@ export async function runBatch(datasetPath?: string): Promise<void> {
   );
 
   // Lo que el usuario realmente busca: a quién llamar mañana.
-  const prospectos = rows.filter((r) => r.status === "SIN_WEB" || r.status === "INACCESIBLE").length;
+  const prospects = rows.filter((r) => r.status === "SIN_WEB" || r.status === "INACCESIBLE").length;
   console.log(
-    `\n🎯 ${prospectos + debiles.length} prospectos: ${prospectos} sin web o caída + ${debiles.length} con score < 50`,
+    `\n🎯 ${prospects + weak.length} prospects: ${prospects} sin web o caída + ${weak.length} con score < 50`,
   );
 
   console.log(`\n💾 Informes: ${outputDir}/<negocio>.json`);

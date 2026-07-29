@@ -18,53 +18,53 @@ function slugify(url: string): string {
 /**
  * Renderiza el progreso en vivo.
  *
- * Mantiene estado (`modo`) porque los deltas llegan sueltos: hay que saber si
+ * Mantiene estado (`mode`) porque los deltas llegan sueltos: hay que saber si
  * estamos en medio de un bloque de razonamiento, de texto o esperando una tool
  * para insertar los saltos de línea en el sitio correcto y no pegar todo.
  */
-let modo: "nada" | "razonando" | "escribiendo" | "informe" = "nada";
+let mode: "idle" | "thinking" | "writing" | "report" = "idle";
 
-function cerrarBloque(): void {
-  if (modo !== "nada") {
+function closeBlock(): void {
+  if (mode !== "idle") {
     process.stdout.write("\n");
-    modo = "nada";
+    mode = "idle";
   }
 }
 
 function printProgress(event: ProgressEvent): void {
   switch (event.type) {
     case "thinking_delta":
-      if (modo !== "razonando") {
-        cerrarBloque();
+      if (mode !== "thinking") {
+        closeBlock();
         process.stdout.write(dim("💭 "));
-        modo = "razonando";
+        mode = "thinking";
       }
       process.stdout.write(dim(event.delta));
       break;
 
     case "text_delta":
-      if (modo !== "escribiendo") {
-        cerrarBloque();
-        modo = "escribiendo";
+      if (mode !== "writing") {
+        closeBlock();
+        mode = "writing";
       }
       process.stdout.write(event.delta);
       break;
 
     case "report_delta":
-      if (modo !== "informe") {
-        cerrarBloque();
+      if (mode !== "report") {
+        closeBlock();
         console.log(bold("── Generando informe ──"));
-        modo = "informe";
+        mode = "report";
       }
       process.stdout.write(cyan(event.delta));
       break;
 
     case "turn_end":
-      cerrarBloque();
+      closeBlock();
       break;
 
     case "tool_start": {
-      cerrarBloque();
+      closeBlock();
       const url =
         typeof event.input === "object" &&
         event.input !== null &&
@@ -86,14 +86,14 @@ function printProgress(event: ProgressEvent): void {
       break;
 
     case "retry":
-      cerrarBloque();
+      closeBlock();
       console.log(
         `⏳ Reintento ${event.attempt} tras ${event.reason}: esperando ${(event.delayMs / 1000).toFixed(1)}s`,
       );
       break;
 
     case "notice":
-      cerrarBloque();
+      closeBlock();
       console.log(`⚠️  ${event.message}`);
       break;
 
